@@ -1,104 +1,93 @@
-// ** Functions **
-// function add(a,b){
-//     let sum = a+b;
-//     return sum;
+// //Array
+// // let marks = [10,20,30,91]
+// // console.log(marks[1]);
+// // console.log(marks.length);
+
+// //Object
+// let student = {
+//     name:"Rahul",
+//     age:22,
+//     course:true
 // }
 
-// let result1 = add(10,20);
-// let result2 = add(5,4);
+// // console.log(student.name);
+// // console.log(student["name"]);
 
-// console.log(result1);
-// console.log(result2);
-
-// const muliply = (a,b) => a*b;
-// console.log(muliply(2,3));
-
-//**Scope**
-
-// let company = "Mohit Decodes"
-
-// function showCompany(){
-//     let company = "Mohit Decodes"
-//     console.log(company);
-// }
-// showCompany()
-// console.log(company);
-
-// if(true){
-//     var rr = "RR"
-//     let role = "Admin";
-//     const access = "Full";
-
-//     console.log(role,access);
-// }
-// console.log(rr);
-
-// **Hoisting**
-// welcome()
-// function welcome(){
-//     console.log("Welcome JS");
-// }
-
-// a = 10;
-// console.log(a);
-// var a;
-
-// var a;
-// console.log(a);
-// a = 10;
-
-// console.log(b);
-// var b =20; //Undefine
-
-// const b; //TDZ(Temporal dead zone)
-// console.log(b);
-// b =20;
-
-//** Closure- Fuction apne parent funtion ke varible ko yaad rakta hai even after parent funtion excution
-
-// function outer(){
-//     let count = 0; //1 //2
-
-//     function inner(){
-//         count++;
-//         console.log(count);
+// //Array of Object-BE
+// [
+//     {
+//         "id":1,
+//         "name":"Amit",
+//         "age":21
 //     }
-//     return inner;
+// ]
+
+// let users = [
+//     {
+//         name:"Amit",
+//         age:21
+//     },
+//     {
+//         name:"Gaurav",
+//         age:25
+//     }
+// ]
+
+// console.log(users[1].name);
+
+// let company = {
+//     name:"MohitDecodes",
+//     employes:[
+//         {
+//             name:"Mohit",
+//             salary:5000
+//         }
+//     ]
 // }
+// console.log(company.employes[0].name);
 
-// const counter = outer();
+//Map()
 
+// let nums = [1,2,3,4];
 
-// counter(); // 1
-// counter(); // 2
-// counter();
-// counter();
+// let dubled = nums.map(n => n*2);
+// console.log(dubled);
 
-function bankAccount(){
-    let balance = 1000;
+//Filter()
 
-       function deposit(amount){
-            balance += amount;
-            console.log(balance);
-        }
-        function withdraw(amount){
-            if(amount > balance){
-                console.log("Insufficient balance");
-            }else{
-                balance -= amount;
-                console.log(balance);
-            }
-        }
-      return {
-        deposit
-      };
-}
+let user = [
+  { name: "A", age: 16 },
+  { name: "B", age: 22 },
+];
+let adult = user.filter((user) => user.age >= 18);
 
-const mohit = bankAccount();
-const rohit = bankAccount();
-mohit.deposit(500);
-mohit.deposit(100);
-mohit.deposit(50);
-rohit.deposit(500);
-rohit.deposit(500);
-rohit.deposit(500);
+console.log(adult);
+
+//Reduce()
+// Array.reduce((accumulatore,currValue)=>{
+//     return updatedAcc
+// },InitialValue)
+
+let nums = [10, 20, 30];
+
+let total = nums.reduce((sum, n) => {
+  return sum + n;
+}, 0);
+
+console.log(total);
+
+// step-1: 0 , acc=0, n =10 return 10
+// step-2: 10 , acc=10, n =20 return 30
+// step-1: 30 , acc=30, n =30 return 60
+
+let cart = [
+    {item:"a",price:100},
+    {item:"b",price:200},
+    {item:"c",price:500}
+]
+
+let totalPrice = cart.reduce((sum,n)=>{
+    return sum + n.price
+},0)
+
+console.log(totalPrice);
