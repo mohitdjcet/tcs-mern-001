@@ -1,93 +1,81 @@
-// //Array
-// // let marks = [10,20,30,91]
-// // console.log(marks[1]);
-// // console.log(marks.length);
-
-// //Object
-// let student = {
-//     name:"Rahul",
-//     age:22,
-//     course:true
+// let user = {
+//   name:"Mohit",
+//   role:"Trainer"
 // }
+// // let name = user.name;
+// // console.log(user.name);
 
-// // console.log(student.name);
-// // console.log(student["name"]);
+// let {name,role} = user;
+// console.log(role);
 
-// //Array of Object-BE
-// [
-//     {
-//         "id":1,
-//         "name":"Amit",
-//         "age":21
-//     }
+// let arr = [10,20,30];
+// let [,,c] = arr;
+
+// console.log(c);
+
+// console.log(arr[0]);
+
+// Spread Opr(Immutability)(...)
+// let arr1 = [1,2];
+// let arr2 = arr1;
+
+// arr2.push(3);
+// console.log(arr1);
+
+// let arr1 = [1,2];
+// let arr2 = [3,4];
+// let arr3 = [...arr1,...arr2];
+// console.log(arr3);
+
+// let user = [
+//   {name:"Amit",age:22},
+//   {name:"Mohit",age:23}
 // ]
 
-// let users = [
-//     {
-//         name:"Amit",
-//         age:21
-//     },
-//     {
-//         name:"Gaurav",
-//         age:25
-//     }
-// ]
+// let updatedUser = [{
+//   ...user[0],
+//   age:24,
+//   number:11
+// },
+// {
+//   ...user[1],
+//   age:25,
+//   number:113
+// }]
 
-// console.log(users[1].name);
+// console.log(updatedUser,user);
 
-// let company = {
-//     name:"MohitDecodes",
-//     employes:[
-//         {
-//             name:"Mohit",
-//             salary:5000
-//         }
-//     ]
+//Rest Opr(...)
+// function add(...nums){
+//   //sum of all the numbers dont use reduce method
+//   let sum = 0;
+//   for(let i=0;i<nums.length;i++){
+//     sum += nums[i];
+//   }
+//   return sum;
 // }
-// console.log(company.employes[0].name);
+// console.log(add(1,2,3,4)); //10
 
-//Map()
-
-// let nums = [1,2,3,4];
-
-// let dubled = nums.map(n => n*2);
-// console.log(dubled);
-
-//Filter()
-
-let user = [
-  { name: "A", age: 16 },
-  { name: "B", age: 22 },
-];
-let adult = user.filter((user) => user.age >= 18);
-
-console.log(adult);
-
-//Reduce()
-// Array.reduce((accumulatore,currValue)=>{
-//     return updatedAcc
-// },InitialValue)
-
-let nums = [10, 20, 30];
-
-let total = nums.reduce((sum, n) => {
-  return sum + n;
-}, 0);
-
-console.log(total);
-
-// step-1: 0 , acc=0, n =10 return 10
-// step-2: 10 , acc=10, n =20 return 30
-// step-1: 30 , acc=30, n =30 return 60
-
-let cart = [
-    {item:"a",price:100},
-    {item:"b",price:200},
-    {item:"c",price:500}
-]
-
-let totalPrice = cart.reduce((sum,n)=>{
-    return sum + n.price
-},0)
-
-console.log(totalPrice);
+//Async JS
+//Callback
+//Old way
+// function fetchData(callback){
+//   setTimeout(()=>{
+//     callback("Data Loaded")
+//   },2000);
+// }
+// fetchData((data)=>{
+//   console.log(data);
+// })
+//Morden Way
+// function fetchData() {
+//   return new Promise((resolve, reject) => {
+//     //Reject is used to handle error
+//     setTimeout(() => {
+//       resolve("Data Loaded");
+//     }, 2000);
+//   });
+// }
+// fetchData()
+//   .then((res) => console.log(res))
+//   .catch((err) => console.log(err));
