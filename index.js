@@ -1,25 +1,39 @@
-async function fetchUser() {
-  try{
-    const response = await fetch('https://jsonplacehol.typicode.com/users/1');
+// let arr = [1,2,3,4];
+// arr.push(4);
+// console.log(arr);
+// arr.pop();
+// arr.shift();
+// arr.unshift(0);
+// let newArr = arr.slice(1,3);
+// arr.splice(1,2,"X","Y")
+// // console.log(newArr); // [2,3]
+// console.log(arr); 
 
-    if (!response.ok) {
-      throw new Error("Network response was not ok");
-    }
+// let a = [1,2];
+// let b = [3,4];
 
-    return await response.json();
-  } catch (error) {
-    console.error('Error fetching user:', error.message);
-    throw error; // Rethrow the error to be handled by the caller
-  }
-}
+// let c = a.concat(b);
+// let d = [...a,...b]
 
-async function showUser(){
-  try {
-    const user = await fetchUser();
-    console.log('User data:', user);
-  } catch (error) {
-    console.error("Unable to show user:", error.message);
-  }
-}
+// let user = [
+//   {id:1},
+//   {id:2}
+// ]
+// console.log(user.find(u => u.id === 2)) // object
+// console.log(user.findIndex(u => u.id === 2)) // Index
 
-showUser();
+// let arr = [1,2,3,4];
+// arr.includes(3); //True
+// console.log(arr.indexOf(5));
+
+
+// let nums = [10,2,5];
+// // console.log(nums.sort((a,b)=> a-b));
+// console.log(nums.reverse())
+
+// console.log(["hello" , "Mohit"].join(" "));
+// console.log("hello Mohit".split(" "));
+
+let nums = [1,2,4,2];
+console.log(nums.every(n => n>3)); // False
+console.log(nums.some(n => n>3)); //True
