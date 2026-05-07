@@ -1,22 +1,27 @@
-import Header from "./Header";
-import Footer from "./Footer";
+//props ->Parent to child -- Read-Only(Immutability)
+//State ->Private Data(Comp) -- Changable(Mutable) -- Re-render(State Change)
 
-export default function App(){
-  return(
+import { useState } from "react";
+
+function App() {
+  // const [state,setState] = useState(initialvalue)
+  const [count,setCount] = useState(0);
+  const [text,setText] = useState("My name")
+
+  // const handleClick = () =>{
+  //   setCount(count + 1)
+  // }
+  return (
     <div>
-      <Header />
-      <h1>Main Content{2+1}</h1>
-      <Footer />
+      <h1>Count: {count}</h1>
+      <button onClick={()=> setCount(count+1)}>+</button>
+      <button onClick={()=> setCount(count-1)}>-</button>
+      <button onClick={()=> setCount(0)}>Reset</button>
+      {/* <p>{count+1}</p> */}
+
+      <input type="text" onChange={(e)=> setText(e.target.value)} />
+      <h2>You Typed: {text}</h2>
     </div>
-  )
+  );
 }
-// export default App;
-// import React from 'react';
-// function App(){
-//   return React.createElement(
-//     'div',
-//     null,
-//     React.createElement('h1', null, 'Hello ', 2+1)
-//   )
-// }
-// export default App;
+export default App;
