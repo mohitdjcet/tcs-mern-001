@@ -1,12 +1,22 @@
-import './App.css'
+import Header from "./Header";
+import Footer from "./Footer";
 
-function App(){
-  const age = 25
-  return (
+export default function App(){
+  return(
     <div>
-      <h1 className="box">Mohit {age}</h1>
-      <h1>Kumar</h1>
+      <Header />
+      <h1>Main Content{2+1}</h1>
+      <Footer />
     </div>
   )
 }
-export default App;
+// export default App;
+// import React from 'react';
+// function App(){
+//   return React.createElement(
+//     'div',
+//     null,
+//     React.createElement('h1', null, 'Hello ', 2+1)
+//   )
+// }
+// export default App;
