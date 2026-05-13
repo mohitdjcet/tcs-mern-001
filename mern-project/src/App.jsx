@@ -1,32 +1,38 @@
+// function App(){
+//   const handleFocus = () =>{
+//     console.log("Input Focused");
+//   }
+//   const handleBlur = () =>{
+//     console.log("Input Blurred");
+//   }
+//   return(
+//     <input type="text" onFocus={handleFocus} onBlur={handleBlur} />
+//   )
+// }
+// export default App;
+
 import { useState } from "react";
 
-//Event Handling
-{/* <button onclick="sayHello()">Click</button> */}
+function App() {
+  const [isLogin, setIsLogin] = useState(false);
+  // const isLoggedIn = true;
 
-function App(){
-  const [text,setText] = useState("")
-  // const handleClick =(event)=>{
-  //   console.log(event);
-  //   // alert("Button Click")
+  // if (isLoggedIn) {
+  //   return <h1>Welcome User</h1>;
+  // } else {
+  //   return <h1>Please Login</h1>;
   // }
-  // const showMessage = (name) =>{
-  //   alert(`Hello ${name}`)
-  // }
-  const handleChange = (e) =>{
-    console.log(e.target.value);
-    setText(e.target.value)
-  }
-  return(
-    // <button onClick={handleClick}>Click me</button>
+  return (
     <div>
-    <input 
-     type="text"
-     value={text}
-     onChange={handleChange}
-     placeholder="Type here"
-    />
-    <h2>You Type: {text}</h2>
+      <button onClick={()=>setIsLogin(!isLogin)}>Toggle Login</button>
+      <h1>{
+        role === "admin"
+        ? "Admin Panel"
+        : role === "user"
+        ? "User Dashboard"
+        :"Guest Page"
+        }</h1>
     </div>
-  )
+  );
 }
 export default App;
