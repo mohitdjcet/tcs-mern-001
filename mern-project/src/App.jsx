@@ -1,19 +1,27 @@
-//condition && condition
+import { useState } from "react";
 
-import { useState } from "react"
+function App() {
+  // const fruits = ["Apple","Mango","Banana"];
+  const students = [
+    { id: 1, name: "Mohit" },
+    { id: 2, name: "Nitin" },
+    { id: 3, name: "Aman" },
+  ];
+  const [data, setData] = useState([]);
 
-function App(){
-  // const showMsg = true;
-  const [show,setShow] = useState(true)
-
-  return(
-    <div>
-      {/* {showMsg && <h2>Hello React</h2>} */}
-      <button onClick={()=> setShow(!show)}>Toggle Msg</button>
-      {
-        show && <p>New Notification</p>
-      }
-    </div>
-  )
+  return (
+    <ul>
+      {/* {
+        data && data.map( student => (
+          <li key={student.id} >{student.name}</li>
+        ))
+      } */}
+      {data.length === 0 ? (
+        <h2>...Loading</h2>
+      ) : (
+        data.map((student) => <li key={student.id}>{student.name}</li>)
+      )}
+    </ul>
+  );
 }
-export default App
+export default App;
