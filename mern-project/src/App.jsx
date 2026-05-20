@@ -1,79 +1,60 @@
-//Controlled Forms
-// import { useState } from "react";
+// import React from 'react'
 
-// function App() {
-//   const [name, setName] = useState("");
-//   const [email, setEmail] = useState("");
+// const { useEffect } = require("react");
 
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     console.log("Name:", name);
-//     console.log("Email:", email);
-//   };
-//   return (
-//     <form onSubmit={handleSubmit}>
-//       <input
-//         type="text"
-//         value={name}
-//         onChange={(e) => setName(e.target.value)}
-//         placeholder="Enter Name"
-//       />
-//       <br />
-//       <br />
-//       <input
-//         type="email"
-//         value={email}
-//         onChange={(e) => setEmail(e.target.value)}
-//         placeholder="Enter Email"
-//       />
-//       <br />
-//       <br />
-//       <button type="submit">Submit</button>
-//     </form>
-//   );
+// class App extends React.Component{
+//   state = {count:0}
+//   componentDidMount(){
+//     console.log("Comp Mounted"); 
+//   }
+//   componentDidUpdate(){
+//     console.log("Comp DidUpdate"); 
+//   }
+//   componentWillUnmount(){
+//     console.log("Comp Removed"); 
+//   } 
+//   render(){
+//     return(
+//       <button onClick={()=> this.setState({count: this.state.count +1})}>Count {this.state.count}</button>
+//     )
+//   }
 // }
 // export default App;
 
-//UnControlled Forms - useRef
-// import { useRef } from "react";
+// useEffect(()=>{
+//   console.log("Comp Mount,Comp Update");
+//   return ()=>{
+//     clearInterval(timer)
+//   }
+// },[count])
 
-// function App(){
-// const inputRef = useRef(null);
 
-// const handleSubmit = (e) =>{
-//   e.preventDefault();
-//   console.log("Name : ", inputRef.current.value);
-// }
-// return(
-//   <form onSubmit={handleSubmit}>
-//     <input type="text" ref={inputRef} />
-//     <button type="submit">Submit</button>
-//   </form>
-// )
-// }
+import { useEffect, useState } from "react";
 
-// export default App;
+function App(){
+  const [count,setCount]= useState(0);
 
-// import { useRef } from "react";
+  useEffect(()=>{
+    console.log("Comp Mounting");
+  },[])
 
-import { Fragment } from "react";
+  useEffect(()=>{
+    console.log("Comp Update:", count);
+  },[count])
 
-function App() {
-  return (
-    // <Fragment>
-    //   <h1>Mohit</h1>
-    //   <h1>Kumar</h1>
-    // </Fragment>
+  useEffect(()=>{
+    const timer = setInterval(()=>{
+      console.log("Running");
+    },1000)
+    return ()=>{
+      clearInterval(timer)
+    }
+  },[])
+  return(
     <>
-      {
-        ["A","B","C"].map(item =>(
-          <Fragment key={item}>
-            <h3>{item}</h3>
-          </Fragment>
-        ))
-      }
+    <h1>React App</h1>
+    <button onClick={()=> setCount(count+1)}>Count {count}</button>
     </>
-  );
+  )
 }
-
 export default App;
