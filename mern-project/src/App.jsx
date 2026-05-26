@@ -1,13 +1,32 @@
 // createContext() - Create
-// Provider - 
+// Provider -
 // useContext() - Consume
 
 import { useContext } from "react";
 import UserContext from "./UserContext";
+import Navbar from "./Navbar";
 
-function App(){
-  const user = useContext(UserContext)
+function App() {
+  const users = useContext(UserContext)
+  // const { isLogin, setIsLogin } = useContext(UserContext);
 
-  return <h1> Welcome {user}</h1>
+  // console.log(isLogin, setIsLogin);
+
+  return (
+    <>
+      {/* <button onClick={() => setIsLogin(!isLogin)}>
+        {isLogin ? "Logout" : "Login"}
+      </button> */}
+      {
+        users === null ? <p>Loading...</p> : users.map((user)=>(
+          <div key={user.id}>
+            <h2>{user.name}</h2>
+            <p>{user.email}</p>
+          </div>
+        ))
+      }
+      <Navbar />
+    </>
+  );
 }
 export default App;
