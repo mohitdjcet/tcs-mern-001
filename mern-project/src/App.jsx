@@ -1,16 +1,17 @@
-import useFetch from "./useFetch";
+//React Children Props
+//<Child>children</Child>
 
-function App(){
-  const users = useFetch("https://fakestoreapi.com/products")
-  return(
-    <div>
-      <h2>User Data</h2>
-      {
-        users.map(user => (
-          <p key={user.id}>{user.description}</p>
-        ))
-      }
-    </div>
-  )
+import Card from "./Card";
+
+function App() {
+  return (
+    <>
+      <h1>Mohit</h1>
+      <Card>
+        <h2>Hello</h2>
+        <p>This is Card Content</p>
+      </Card>
+    </>
+  );
 }
 export default App;
