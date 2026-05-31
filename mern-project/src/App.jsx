@@ -1,17 +1,20 @@
-//React Children Props
-//<Child>children</Child>
-
-import Card from "./Card";
+import Layout from "./Layout";
+import "./App.css";
+import Button from "./Button";
 
 function App() {
+  const isActive = false;
   return (
     <>
-      <h1>Mohit</h1>
-      <Card>
-        <h2>Hello</h2>
-        <p>This is Card Content</p>
-      </Card>
-    </>
+      {/* <Layout>
+        <h1>Home Page</h1>
+        <p>This is home page</p>
+      </Layout> */}
+      {/* style="color:red; font-size:20px" */}
+      <h2 className="title">Hello React</h2>
+      <h1 style={{color: isActive ? "green":"red"}}>Hello</h1>
+      <Button />
+      </>
   );
 }
 export default App;
