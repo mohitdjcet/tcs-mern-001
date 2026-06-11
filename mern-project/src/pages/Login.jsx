@@ -1,14 +1,18 @@
 import { useNavigate } from "react-router"
-function Login(){
-    const navigate = useNavigate()
+import { login } from "../utils/auth"
 
-    const handleLogin = () =>{
-        navigate("/users/1")
+function Login(){
+    const navigate = useNavigate();
+
+
+    const handleClick = () =>{
+        login();
+        navigate("/dashboard")
     }
     return(
         <>
         <h1>Login Page</h1>
-        <button onClick={handleLogin}>Login and Go to User</button>
+        <button onClick={handleClick}>Login</button>
         </>
     )
 }

@@ -5,10 +5,8 @@ function App(){
     <div>
         <nav style={{display:"flex",gap:"12px"}}>
           <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-          <Link to="/users/1">Users 1</Link>
-          <Link to="/users/2">Users 2</Link>
-          <Link to="/users/3">Users 3</Link>
+          <Link to="/products?category=react&page=1">Products</Link>
+          <Link to="/dashboard">Dashboard</Link>
           <Link to="/login">Login</Link>
         </nav>
  
