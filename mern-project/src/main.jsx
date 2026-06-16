@@ -1,30 +1,28 @@
-import { StrictMode } from "react";
+import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 // import './index.css'
 import App from "./App.jsx";
-import Home from "./pages/Home.jsx";
-import Products from "./pages/Products.jsx";
-import Login from "./pages/Login.jsx";
-import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import DashBoard from "./pages/DashBoard.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router";
+
+// import Home from "./pages/Home.jsx";
+// import DashBoard from "./pages/DashBoard.jsx";
+// import Settings from "./pages/Settings.jsx";
+
+const Home = lazy(()=> import("./pages/Home.jsx"))
+const DashBoard = lazy(()=> import("./pages/DashBoard.jsx"))
+const Settings = lazy(()=> import("./pages/Settings.jsx"))
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <App />, //Layout Comp
+    element: 
+    <Suspense fallback={<p>Loading Page..</p>}>
+      <App />
+    </Suspense>,
     children: [
       { index: true, element: <Home /> },
-      { path: "products", element: <Products /> },
-      { path: "login", element: <Login /> },
-      {
-        path: "dashboard",
-        element: (
-          <ProtectedRoute>
-            <DashBoard />
-          </ProtectedRoute>
-        ),
-      },
+      { path: "dashboard", element: <DashBoard /> },
+      { path: "settings", element: <Settings /> }
     ],
   },
 ]);
