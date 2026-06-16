@@ -1,45 +1,25 @@
-// import {Link, Outlet} from 'react-router'
-
-// export default function App(){
-//   return(
-//     <div>
-//       <nav style={{display:"flex",gap:"12px"}}>
-//         <Link to= '/'>Home</Link>
-//         <Link to= '/dashboard'>Dashboard</Link>
-//         <Link to= '/settings'>Settings</Link>
-//       </nav>
-//       <hr />
-//       <Outlet />
-//     </div>
-//   )
-// }
-
-import { useReducer } from "react";
-
-const initialState = { count:0 }
-
-function reducer(state,action){
-  switch(action.type){
-    case "INCREMENT":
-      return {count: state.count +1}
-    case "DECREMENT":
-      return { count: state.count -1 }
-    case "RESET":
-      return initialState
-    default:
-      return state
-  }
-}
+import { useReducer, useState } from "react";
+import { todoReducer,intialState } from "./reducer/todoReducer";
 
 export default function App(){
-  const [state, dispatch] = useReducer(reducer,initialState)
+  const [ text ,setText] = useState("");
+  const [todos, dispatch] = useReducer(todoReducer, intialState);
 
   return (
     <div>
-      <h2>Counter : {state.count}</h2>
-      <button onClick={()=>dispatch({type:"INCREMENT"})}>+</button>
-      <button onClick={()=>dispatch({type:"DECREMENT"})}>-</button>
-      <button onClick={()=>dispatch({type:"RESET"})}>Reset</button>
+      <input value={text} onChange={e=> setText(e.target.value)} />
+      <button onClick={()=>{
+        dispatch({type:"ADD", payload: text})
+        setText("")
+      }}>ADD</button>
+      <ul>
+        {todos.map((t,i)=>(
+          <li key={i}>
+            {t}
+            <button onClick={()=> dispatch({type:"DELETE", payload:i})}>X</button>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
